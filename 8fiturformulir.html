@@ -1,0 +1,1610 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Praktikum 8 Fitur Desain Formulir Elektronik | Manajemen RME Hybrid</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ── RESET & ROOT ─────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --teal:        #0D7377;
+  --teal-dark:   #085256;
+  --teal-light:  #E0F4F5;
+  --teal-mid:    #9EDADC;
+  --orange:      #E07B39;
+  --orange-light:#FEF3EC;
+  --navy:        #14213D;
+  --navy-muted:  #3D4F6E;
+  --green:       #1E8A4A;
+  --green-light: #EAFAF1;
+  --red:         #D93025;
+  --red-light:   #FDECEA;
+  --gray-50:     #F8F9FB;
+  --gray-100:    #F1F3F7;
+  --gray-200:    #E2E6EE;
+  --gray-400:    #9AA3B5;
+  --gray-600:    #5A6478;
+  --white:       #FFFFFF;
+  --font-main:   'Plus Jakarta Sans', sans-serif;
+  --font-mono:   'JetBrains Mono', monospace;
+  --radius-sm:   6px;
+  --radius-md:   10px;
+  --radius-lg:   16px;
+  --radius-xl:   22px;
+  --shadow-sm:   0 1px 4px rgba(14,66,70,.08);
+  --shadow-md:   0 4px 16px rgba(14,66,70,.12);
+  --shadow-lg:   0 12px 40px rgba(14,66,70,.16);
+  --transition:  all .18s cubic-bezier(.4,0,.2,1);
+}
+
+body {
+  font-family: var(--font-main);
+  background: #EEF2F7;
+  color: var(--navy);
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+/* ── HEADER ───────────────────────────────────────────────── */
+.site-header {
+  background: var(--navy);
+  padding: 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: var(--shadow-md);
+}
+
+.header-inner {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.header-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.header-icon {
+  width: 38px; height: 38px;
+  background: var(--teal);
+  border-radius: var(--radius-sm);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px;
+}
+
+.header-text-main {
+  font-size: 13px; font-weight: 700; color: #fff; letter-spacing: .3px;
+}
+.header-text-sub {
+  font-size: 11px; color: var(--teal-mid); font-weight: 500;
+}
+
+.header-badge {
+  background: var(--teal);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 99px;
+  letter-spacing: .5px;
+}
+
+/* ── PROGRESS STEPS ───────────────────────────────────────── */
+.steps-bar {
+  background: var(--white);
+  border-bottom: 1px solid var(--gray-200);
+}
+.steps-inner {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  overflow-x: auto;
+}
+.step-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--gray-400);
+  white-space: nowrap;
+  cursor: pointer;
+  padding: 6px 14px;
+  border-radius: var(--radius-md);
+  transition: var(--transition);
+}
+.step-item.active {
+  background: var(--teal-light);
+  color: var(--teal);
+}
+.step-item.done { color: var(--green); }
+.step-num {
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  background: var(--gray-200);
+  color: var(--gray-600);
+  font-size: 11px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+}
+.step-item.active .step-num { background: var(--teal); color: #fff; }
+.step-item.done .step-num { background: var(--green); color: #fff; }
+.step-sep { width: 28px; height: 1px; background: var(--gray-200); flex-shrink: 0; }
+
+/* ── MAIN LAYOUT ──────────────────────────────────────────── */
+.main-wrap {
+  max-width: 960px;
+  margin: 32px auto;
+  padding: 0 24px 80px;
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 24px;
+  align-items: start;
+}
+
+/* ── CARDS ────────────────────────────────────────────────── */
+.card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--gray-200);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.card-header {
+  padding: 18px 24px 14px;
+  border-bottom: 1px solid var(--gray-100);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.card-header-icon {
+  width: 32px; height: 32px;
+  border-radius: var(--radius-sm);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.card-header h2 { font-size: 15px; font-weight: 700; color: var(--navy); }
+.card-header p  { font-size: 12px; color: var(--gray-600); margin-top: 1px; }
+.card-body { padding: 24px; }
+
+/* ── FORM ELEMENTS ────────────────────────────────────────── */
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.form-group { margin-bottom: 18px; }
+.form-group:last-child { margin-bottom: 0; }
+
+label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--navy-muted);
+  margin-bottom: 6px;
+  letter-spacing: .3px;
+  text-transform: uppercase;
+}
+
+.required { color: var(--red); margin-left: 2px; }
+
+input[type="text"],
+input[type="date"],
+input[type="number"],
+select {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1.5px solid var(--gray-200);
+  border-radius: var(--radius-md);
+  font-family: var(--font-main);
+  font-size: 14px;
+  color: var(--navy);
+  background: var(--white);
+  transition: var(--transition);
+  outline: none;
+}
+
+input:focus, select:focus {
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px rgba(13,115,119,.12);
+}
+
+input[readonly] {
+  background: var(--gray-50);
+  color: var(--gray-600);
+  cursor: default;
+}
+
+input.is-valid {
+  border-color: var(--green);
+  background: var(--green-light);
+}
+
+input.is-invalid {
+  border-color: var(--red);
+  background: var(--red-light);
+}
+
+.field-hint {
+  font-size: 11px;
+  color: var(--gray-400);
+  margin-top: 4px;
+}
+
+.field-error {
+  font-size: 12px;
+  color: var(--red);
+  margin-top: 5px;
+  font-weight: 600;
+  display: none;
+}
+
+/* ── AUTO-SUGGEST WRAPPER ─────────────────────────────────── */
+.suggest-wrap { position: relative; }
+
+.suggest-trigger-icon {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--teal);
+  font-size: 16px;
+  pointer-events: none;
+  transition: var(--transition);
+}
+
+.suggest-input-wrap { position: relative; }
+.suggest-input-wrap input { padding-right: 38px; }
+
+/* ── DROPDOWN LIST ────────────────────────────────────────── */
+.suggest-dropdown {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0; right: 0;
+  background: var(--white);
+  border: 1.5px solid var(--teal);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  max-height: 280px;
+  overflow-y: auto;
+  z-index: 500;
+  display: none;
+  animation: dropIn .15s cubic-bezier(.4,0,.2,1);
+}
+
+@keyframes dropIn {
+  from { opacity:0; transform:translateY(-6px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+
+.suggest-dropdown::-webkit-scrollbar { width: 5px; }
+.suggest-dropdown::-webkit-scrollbar-track { background: var(--gray-50); }
+.suggest-dropdown::-webkit-scrollbar-thumb { background: var(--teal-mid); border-radius: 99px; }
+
+.suggest-header {
+  padding: 8px 14px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--teal);
+  background: var(--teal-light);
+  letter-spacing: .5px;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--teal-mid);
+}
+
+.suggest-item {
+  padding: 11px 14px;
+  cursor: pointer;
+  border-bottom: 1px solid var(--gray-100);
+  transition: background .1s;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.suggest-item:last-child { border-bottom: none; }
+
+.suggest-item:hover,
+.suggest-item.is-highlighted {
+  background: var(--teal-light);
+}
+
+.suggest-item .icd-code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--teal);
+  background: rgba(13,115,119,.1);
+  padding: 2px 7px;
+  border-radius: 5px;
+  flex-shrink: 0;
+  margin-top: 1px;
+  letter-spacing: .5px;
+}
+
+.suggest-item .icd-info { flex: 1; }
+.suggest-item .icd-name { font-size: 13px; font-weight: 600; color: var(--navy); line-height: 1.4; }
+.suggest-item .icd-cat  { font-size: 11px; color: var(--gray-400); margin-top: 2px; font-weight: 500; }
+
+mark.hl {
+  background: rgba(224,123,57,.25);
+  color: inherit;
+  border-radius: 2px;
+  padding: 0 1px;
+  font-weight: 700;
+}
+
+.suggest-empty {
+  padding: 20px 16px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--gray-400);
+}
+
+.suggest-footer {
+  padding: 7px 14px;
+  font-size: 11px;
+  color: var(--gray-400);
+  background: var(--gray-50);
+  border-top: 1px solid var(--gray-100);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.kbd {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  background: var(--gray-100);
+  border: 1px solid var(--gray-200);
+  border-radius: 4px;
+  padding: 1px 5px;
+  color: var(--gray-600);
+}
+
+/* ── SELECTED PILL ────────────────────────────────────────── */
+.selected-pill {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  background: var(--green-light);
+  border: 1.5px solid var(--green);
+  border-radius: var(--radius-md);
+  padding: 9px 14px;
+  animation: fadeUp .2s ease;
+}
+
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(4px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+
+.selected-pill .pill-icon { font-size: 16px; }
+.selected-pill .pill-text { flex: 1; font-size: 13px; font-weight: 600; color: var(--green); }
+.selected-pill .pill-clear {
+  background: none; border: none; cursor: pointer;
+  color: var(--gray-400); font-size: 18px; line-height: 1;
+  padding: 0 2px; transition: var(--transition);
+}
+.selected-pill .pill-clear:hover { color: var(--red); }
+
+/* ── AUTO-CALCULATE & TIMESTAMPS ──────────────────────────── */
+.auto-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 99px;
+  margin-left: 6px;
+  vertical-align: middle;
+}
+
+.auto-badge.auto  { background: var(--orange-light); color: var(--orange); }
+.auto-badge.fitur { background: var(--teal-light);   color: var(--teal);   }
+
+.timestamp-strip {
+  background: linear-gradient(135deg, var(--teal-light) 0%, #D5F0F1 100%);
+  border: 1px solid var(--teal-mid);
+  border-radius: var(--radius-md);
+  padding: 11px 16px;
+  font-size: 13px;
+  color: var(--teal-dark);
+  font-weight: 600;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ── SECTION DIVIDER ──────────────────────────────────────── */
+.section-divider {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--teal);
+  padding: 10px 0 8px;
+  border-bottom: 2px solid var(--teal-light);
+  margin-bottom: 18px;
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.section-divider span {
+  background: var(--teal);
+  color: #fff;
+  font-size: 10px;
+  padding: 2px 8px;
+  border-radius: 99px;
+}
+
+/* ── SUBMIT BUTTON ────────────────────────────────────────── */
+.btn-submit {
+  width: 100%;
+  padding: 14px;
+  background: var(--teal);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-md);
+  font-family: var(--font-main);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  letter-spacing: .3px;
+}
+
+.btn-submit:hover { background: var(--teal-dark); transform: translateY(-1px); box-shadow: var(--shadow-md); }
+.btn-submit:active { transform: translateY(0); }
+
+/* ── SIDEBAR ──────────────────────────────────────────────── */
+.sidebar { display: flex; flex-direction: column; gap: 16px; }
+
+.info-card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--gray-200);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.info-card-header {
+  padding: 12px 16px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .5px;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.info-card-header.teal   { background: var(--teal);   color: #fff; }
+.info-card-header.orange { background: var(--orange);  color: #fff; }
+.info-card-header.navy   { background: var(--navy);    color: #fff; }
+
+.info-card-body { padding: 14px 16px; }
+
+/* Feature list */
+.feat-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.feat-item {
+  display: flex; align-items: flex-start; gap: 8px;
+  font-size: 12px; color: var(--navy-muted); line-height: 1.5;
+}
+.feat-dot {
+  width: 18px; height: 18px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 10px; font-weight: 800; flex-shrink: 0; margin-top: 1px;
+}
+.feat-dot.teal   { background: var(--teal-light);   color: var(--teal); }
+.feat-dot.orange { background: var(--orange-light);  color: var(--orange); }
+
+/* Keyboard guide */
+.key-guide { display: flex; flex-direction: column; gap: 8px; }
+.key-row { display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: var(--navy-muted); }
+.key-tag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  background: var(--gray-100);
+  border: 1px solid var(--gray-200);
+  border-bottom: 2px solid var(--gray-400);
+  border-radius: 5px;
+  padding: 2px 8px;
+  color: var(--navy);
+  font-weight: 600;
+}
+
+/* Log/audit */
+.log-box {
+  background: #0D1B2A;
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: #7EE8A2;
+  min-height: 70px;
+  line-height: 1.8;
+}
+
+.log-line { display: block; animation: logIn .2s ease; }
+@keyframes logIn { from { opacity:0; } to { opacity:1; } }
+
+.log-line.ts   { color: var(--teal-mid); }
+.log-line.warn { color: #F9C846; }
+.log-line.err  { color: #FF6B6B; }
+
+/* ── RECAP MODAL ──────────────────────────────────────────── */
+.modal-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(20,33,61,.55);
+  z-index: 900;
+  backdrop-filter: blur(4px);
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-backdrop.open { display: flex; }
+
+.modal-box {
+  background: var(--white);
+  border-radius: var(--radius-xl);
+  width: 100%;
+  max-width: 520px;
+  margin: 20px;
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  animation: modalIn .2s cubic-bezier(.34,1.56,.64,1);
+}
+
+@keyframes modalIn {
+  from { opacity:0; transform:scale(.94) translateY(12px); }
+  to   { opacity:1; transform:scale(1) translateY(0); }
+}
+
+.modal-header {
+  background: var(--navy);
+  padding: 20px 24px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.modal-header-icon { font-size: 24px; }
+.modal-header h3 { font-size: 16px; font-weight: 800; color: #fff; }
+.modal-header p  { font-size: 12px; color: var(--gray-400); margin-top: 2px; }
+
+.modal-body { padding: 24px; }
+
+.recap-table { width: 100%; border-collapse: collapse; }
+.recap-table tr:not(:last-child) td { border-bottom: 1px solid var(--gray-100); }
+.recap-table td { padding: 10px 12px; font-size: 13px; vertical-align: top; }
+.recap-table td:first-child {
+  font-weight: 700; color: var(--navy-muted);
+  width: 42%; font-size: 12px; text-transform: uppercase; letter-spacing: .3px;
+}
+.recap-table td:last-child { color: var(--navy); font-weight: 600; }
+
+.recap-icd-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: var(--teal-light); border: 1px solid var(--teal-mid);
+  border-radius: var(--radius-sm); padding: 3px 10px;
+  font-family: var(--font-mono); font-size: 12px; color: var(--teal-dark);
+}
+
+.modal-footer {
+  padding: 16px 24px 24px;
+  display: flex; gap: 10px;
+}
+
+.btn-confirm {
+  flex: 1; padding: 12px;
+  background: var(--teal); color: #fff;
+  border: none; border-radius: var(--radius-md);
+  font-family: var(--font-main); font-size: 14px; font-weight: 700;
+  cursor: pointer; transition: var(--transition);
+}
+.btn-confirm:hover { background: var(--teal-dark); }
+
+.btn-edit {
+  padding: 12px 20px;
+  background: var(--gray-100); color: var(--navy-muted);
+  border: 1.5px solid var(--gray-200); border-radius: var(--radius-md);
+  font-family: var(--font-main); font-size: 14px; font-weight: 700;
+  cursor: pointer; transition: var(--transition);
+}
+.btn-edit:hover { background: var(--gray-200); }
+
+/* ── SUCCESS STATE ────────────────────────────────────────── */
+.success-toast {
+  display: none;
+  position: fixed;
+  top: 80px; right: 24px;
+  background: var(--green);
+  color: #fff;
+  padding: 14px 20px;
+  border-radius: var(--radius-md);
+  font-size: 14px; font-weight: 700;
+  box-shadow: var(--shadow-lg);
+  z-index: 1000;
+  gap: 10px; align-items: center;
+  animation: slideIn .3s cubic-bezier(.34,1.56,.64,1);
+}
+
+@keyframes slideIn {
+  from { opacity:0; transform:translateX(20px); }
+  to   { opacity:1; transform:translateX(0); }
+}
+
+/* ── FOOTER ───────────────────────────────────────────────── */
+.site-footer {
+  background: var(--navy);
+  color: var(--gray-400);
+  text-align: center;
+  font-size: 12px;
+  padding: 16px 24px;
+  margin-top: auto;
+}
+
+.site-footer strong { color: var(--teal-mid); }
+
+/* ── RESPONSIVE ───────────────────────────────────────────── */
+@media (max-width: 720px) {
+  .main-wrap { grid-template-columns: 1fr; }
+  .form-row  { grid-template-columns: 1fr; }
+  .sidebar   { order: -1; }
+}
+</style>
+</head>
+<body>
+
+<!-- ════════ HEADER ════════ -->
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-brand">
+      <div class="header-icon">🏥</div>
+      <div>
+        <div class="header-text-main">Manajemen Rekam Medis Hybrid</div>
+        <div class="header-text-sub">Praktikum 2 — Auto-suggest / Typeahead ICD-10</div>
+      </div>
+    </div>
+    <div class="header-badge">FITUR 10</div>
+  </div>
+</header>
+
+<!-- ════════ PROGRESS STEPS ════════ -->
+<div class="steps-bar">
+  <div class="steps-inner">
+    <div class="step-item done" onclick="jumpStep(1)">
+      <div class="step-num">✓</div> Identitas Pasien
+    </div>
+    <div class="step-sep"></div>
+    <div class="step-item done" onclick="jumpStep(2)">
+      <div class="step-num">✓</div> Data Klinis
+    </div>
+    <div class="step-sep"></div>
+    <div class="step-item active" onclick="jumpStep(3)">
+      <div class="step-num">3</div> Diagnosis ICD-10
+    </div>
+    <div class="step-sep"></div>
+    <div class="step-item" onclick="jumpStep(4)">
+      <div class="step-num">4</div> Konfirmasi
+    </div>
+  </div>
+</div>
+
+<!-- ════════ MAIN ════════ -->
+<div class="main-wrap">
+
+  <!-- ── LEFT: FORMULIR ── -->
+  <div>
+
+    <!-- CARD 1: IDENTITAS PASIEN -->
+    <div class="card" id="section-1" style="margin-bottom:20px">
+      <div class="card-header">
+        <div class="card-header-icon" style="background:var(--teal-light)">👤</div>
+        <div>
+          <h2>Identitas Pasien</h2>
+          <p>Data demografi dasar — field dengan * wajib diisi</p>
+        </div>
+      </div>
+      <div class="card-body">
+
+        <!-- Auto-timestamp buka formulir -->
+        <div class="timestamp-strip" id="open-ts">
+          ⏱ <span>Formulir dibuka: <strong id="open-time-display">—</strong></span>
+          <span class="auto-badge fitur">AUTO-TIMESTAMP · Fitur 8</span>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>NIK Pasien <span class="required">*</span></label>
+            <input type="text" id="nik" maxlength="16" placeholder="16 digit NIK"
+              oninput="validateNIK(this)">
+            <div class="field-error" id="nik-error"></div>
+          </div>
+          <div class="form-group">
+            <label>Nomor RM</label>
+            <input type="text" id="no-rm" value="RM-2025-" placeholder="Nomor Rekam Medis">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Nama Lengkap <span class="required">*</span></label>
+          <input type="text" id="nama" placeholder="Nama sesuai KTP"
+            oninput="clearError('nama')">
+          <div class="field-error" id="nama-error"></div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Tanggal Lahir <span class="required">*</span></label>
+            <input type="date" id="tgl-lahir" onchange="hitungUsia()">
+            <div class="field-error" id="tgl-lahir-error"></div>
+          </div>
+          <div class="form-group">
+            <label>
+              Usia
+              <span class="auto-badge auto">AUTO · Fitur 7</span>
+            </label>
+            <input type="text" id="usia" readonly placeholder="Dihitung otomatis">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Jenis Kelamin <span class="required">*</span></label>
+            <select id="jk">
+              <option value="">-- Pilih --</option>
+              <option value="L">Laki-laki</option>
+              <option value="P">Perempuan</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Jenis Pasien <span class="required">*</span></label>
+            <select id="jenis-pasien" onchange="toggleBPJS()">
+              <option value="">-- Pilih --</option>
+              <option value="umum">Umum</option>
+              <option value="bpjs">BPJS Kesehatan</option>
+              <option value="asuransi">Asuransi Swasta</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- FITUR 5: Conditional Logic -->
+        <div class="form-group" id="bpjs-group" style="display:none">
+          <label>Nomor BPJS <span class="required">*</span></label>
+          <input type="text" id="no-bpjs" maxlength="13" placeholder="13 digit nomor BPJS">
+          <div class="field-hint">Conditional Logic (Fitur 5) — field ini muncul otomatis saat memilih BPJS</div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- CARD 2: DATA KLINIS -->
+    <div class="card" id="section-2" style="margin-bottom:20px">
+      <div class="card-header">
+        <div class="card-header-icon" style="background:var(--orange-light)">📊</div>
+        <div>
+          <h2>Data Klinis &amp; Vital Sign</h2>
+          <p>Pengukuran klinis dasar — BMI dihitung otomatis</p>
+        </div>
+      </div>
+      <div class="card-body">
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Berat Badan (kg) <span class="required">*</span></label>
+            <input type="number" id="bb" min="1" max="300" placeholder="1 – 300 kg"
+              oninput="hitungBMI(); validateRange(this, 1, 300, 'Berat badan')">
+            <div class="field-error" id="bb-error"></div>
+          </div>
+          <div class="form-group">
+            <label>Tinggi Badan (cm) <span class="required">*</span></label>
+            <input type="number" id="tb" min="30" max="250" placeholder="30 – 250 cm"
+              oninput="hitungBMI(); validateRange(this, 30, 250, 'Tinggi badan')">
+            <div class="field-error" id="tb-error"></div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>
+              BMI
+              <span class="auto-badge auto">AUTO-CALCULATE · Fitur 7</span>
+            </label>
+            <input type="text" id="bmi" readonly placeholder="Otomatis dari BB & TB">
+          </div>
+          <div class="form-group">
+            <label>Kategori BMI</label>
+            <input type="text" id="bmi-kat" readonly placeholder="—">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Tekanan Darah <span class="required">*</span></label>
+            <input type="text" id="td" placeholder="mis. 120/80 mmHg"
+              oninput="validateTD(this)">
+            <div class="field-error" id="td-error"></div>
+          </div>
+          <div class="form-group">
+            <label>Suhu Tubuh (°C)</label>
+            <input type="number" id="suhu" min="30" max="45" step="0.1" placeholder="36.0 – 37.5"
+              oninput="validateRange(this, 30, 45, 'Suhu tubuh')">
+            <div class="field-error" id="suhu-error"></div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Tanggal Masuk</label>
+            <input type="date" id="tgl-masuk" oninput="hitungLOS()">
+          </div>
+          <div class="form-group">
+            <label>
+              Lama Rawat (hari)
+              <span class="auto-badge auto">AUTO · Fitur 7</span>
+            </label>
+            <input type="text" id="los" readonly placeholder="Otomatis dari tgl masuk">
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- CARD 3: DIAGNOSIS ICD-10 — FITUR UTAMA -->
+    <div class="card" id="section-3" style="margin-bottom:20px">
+      <div class="card-header">
+        <div class="card-header-icon" style="background:#E8F4FD">🔍</div>
+        <div>
+          <h2>Diagnosis ICD-10
+            <span class="auto-badge fitur" style="font-size:12px">AUTO-SUGGEST · Fitur 10</span>
+          </h2>
+          <p>Ketik kode atau nama penyakit — sistem menyarankan otomatis dari database ICD-10</p>
+        </div>
+      </div>
+      <div class="card-body">
+
+        <div class="section-divider">
+          🎯 Diagnosis Utama <span>WAJIB</span>
+        </div>
+
+        <!-- ══ AUTO-SUGGEST ICD-10 UTAMA ══ -->
+        <div class="form-group">
+          <label>Diagnosis Utama (ICD-10) <span class="required">*</span></label>
+          <div class="suggest-wrap" id="wrap-diag-utama">
+            <div class="suggest-input-wrap">
+              <input type="text" id="diag-utama"
+                placeholder="Ketik kode (mis. E11) atau nama penyakit (mis. diabetes)..."
+                autocomplete="off"
+                oninput="autoSuggest('diag-utama','dropdown-utama','hidden-utama')"
+                onkeydown="handleKeyNav(event,'diag-utama','dropdown-utama','hidden-utama')"
+                onfocus="autoSuggest('diag-utama','dropdown-utama','hidden-utama')">
+              <span class="suggest-trigger-icon">⌕</span>
+            </div>
+            <div class="suggest-dropdown" id="dropdown-utama"></div>
+            <input type="hidden" id="hidden-utama">
+            <div class="field-error" id="diag-utama-error"></div>
+          </div>
+          <div class="selected-pill" id="pill-utama">
+            <span class="pill-icon">✅</span>
+            <span class="pill-text" id="pill-utama-text"></span>
+            <button class="pill-clear" onclick="clearDiag('diag-utama','dropdown-utama','hidden-utama','pill-utama')" aria-label="Hapus pilihan">×</button>
+          </div>
+          <div class="field-hint">Ketik minimal 2 karakter. Gunakan ↑↓ untuk navigasi, Enter untuk pilih, Esc untuk tutup.</div>
+        </div>
+
+        <div class="section-divider" style="margin-top:8px">
+          ➕ Diagnosis Sekunder <span style="background:var(--gray-400)">OPSIONAL</span>
+        </div>
+
+        <!-- ══ AUTO-SUGGEST ICD-10 SEKUNDER ══ -->
+        <div class="form-group">
+          <label>Diagnosis Sekunder / Komorbid (ICD-10)</label>
+          <div class="suggest-wrap" id="wrap-diag-sek">
+            <div class="suggest-input-wrap">
+              <input type="text" id="diag-sek"
+                placeholder="Diagnosis penyerta (opsional)..."
+                autocomplete="off"
+                oninput="autoSuggest('diag-sek','dropdown-sek','hidden-sek')"
+                onkeydown="handleKeyNav(event,'diag-sek','dropdown-sek','hidden-sek')"
+                onfocus="autoSuggest('diag-sek','dropdown-sek','hidden-sek')">
+              <span class="suggest-trigger-icon">⌕</span>
+            </div>
+            <div class="suggest-dropdown" id="dropdown-sek"></div>
+            <input type="hidden" id="hidden-sek">
+          </div>
+          <div class="selected-pill" id="pill-sek">
+            <span class="pill-icon">✅</span>
+            <span class="pill-text" id="pill-sek-text"></span>
+            <button class="pill-clear" onclick="clearDiag('diag-sek','dropdown-sek','hidden-sek','pill-sek')" aria-label="Hapus pilihan">×</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Dokter Penanggung Jawab Pasien (DPJP) <span class="required">*</span></label>
+          <input type="text" id="dpjp" placeholder="Nama DPJP"
+            oninput="clearError('dpjp')">
+          <div class="field-error" id="dpjp-error"></div>
+        </div>
+
+        <div class="form-group">
+          <label>Catatan Klinis Tambahan</label>
+          <input type="text" id="catatan" placeholder="Keluhan, anamnesis singkat...">
+        </div>
+
+        <br>
+        <button class="btn-submit" onclick="prosesFormulir()">
+          📋 Pratinjau Auto Recap &amp; Simpan
+        </button>
+
+      </div>
+    </div>
+
+  </div><!-- end left -->
+
+  <!-- ── RIGHT: SIDEBAR ── -->
+  <div class="sidebar">
+
+    <!-- Fitur yang diimplementasikan -->
+    <div class="info-card">
+      <div class="info-card-header teal">🛠 Fitur RME dalam formulir ini</div>
+      <div class="info-card-body">
+        <ul class="feat-list">
+          <li class="feat-item"><div class="feat-dot teal">1</div> Mandatory Field — validasi field wajib</li>
+          <li class="feat-item"><div class="feat-dot teal">2</div> Field Validation — format NIK 16 digit, TD</li>
+          <li class="feat-item"><div class="feat-dot teal">3</div> Range Validation — BB, TB, suhu</li>
+          <li class="feat-item"><div class="feat-dot teal">5</div> Conditional Logic — field BPJS muncul otomatis</li>
+          <li class="feat-item"><div class="feat-dot teal">7</div> Auto-calculate — BMI, usia, lama rawat</li>
+          <li class="feat-item"><div class="feat-dot teal">8</div> Auto-timestamp — waktu buka & simpan</li>
+          <li class="feat-item"><div class="feat-dot teal">9</div> Auto Recap — ringkasan sebelum simpan</li>
+          <li class="feat-item"><div class="feat-dot orange">10</div> <strong>Auto-suggest ICD-10 ← FITUR BARU</strong></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Keyboard navigation guide -->
+    <div class="info-card">
+      <div class="info-card-header orange">⌨ Navigasi Keyboard</div>
+      <div class="info-card-body">
+        <div class="key-guide">
+          <div class="key-row"><span>Pindah ke bawah</span><span class="key-tag">↓</span></div>
+          <div class="key-row"><span>Pindah ke atas</span><span class="key-tag">↑</span></div>
+          <div class="key-row"><span>Pilih diagnosis</span><span class="key-tag">Enter</span></div>
+          <div class="key-row"><span>Tutup saran</span><span class="key-tag">Esc</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Audit log -->
+    <div class="info-card">
+      <div class="info-card-header navy">📜 Audit Log (Fitur 11)</div>
+      <div class="info-card-body" style="padding:0">
+        <div class="log-box" id="audit-log">
+          <span class="log-line ts">> sistem ready...</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Statistik database -->
+    <div class="info-card">
+      <div class="info-card-header teal">📊 Database ICD-10</div>
+      <div class="info-card-body">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+          <div style="text-align:center;background:var(--teal-light);border-radius:var(--radius-md);padding:12px">
+            <div style="font-size:22px;font-weight:800;color:var(--teal)" id="db-total">38</div>
+            <div style="font-size:11px;color:var(--teal-dark);font-weight:600;margin-top:2px">Total Kode</div>
+          </div>
+          <div style="text-align:center;background:var(--orange-light);border-radius:var(--radius-md);padding:12px">
+            <div style="font-size:22px;font-weight:800;color:var(--orange)" id="db-hasil">—</div>
+            <div style="font-size:11px;color:var(--orange);font-weight:600;margin-top:2px">Hasil Cari</div>
+          </div>
+        </div>
+        <div style="margin-top:10px;font-size:11px;color:var(--gray-400);line-height:1.6">
+          Database ini adalah sampel ICD-10 WHO untuk keperluan praktikum. Implementasi nyata menggunakan database lengkap 68.000+ kode.
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end sidebar -->
+
+</div><!-- end main-wrap -->
+
+<!-- ════════ MODAL AUTO RECAP ════════ -->
+<div class="modal-backdrop" id="modal-recap">
+  <div class="modal-box">
+    <div class="modal-header">
+      <span class="modal-header-icon">📋</span>
+      <div>
+        <h3>Auto Recap — Ringkasan Data</h3>
+        <p>Periksa semua data sebelum menyimpan · Fitur 9</p>
+      </div>
+    </div>
+    <div class="modal-body">
+      <table class="recap-table" id="recap-table"></table>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-edit" onclick="tutupRecap()">✏ Edit Kembali</button>
+      <button class="btn-confirm" onclick="simpanData()">✅ Konfirmasi &amp; Simpan</button>
+    </div>
+  </div>
+</div>
+
+<!-- ════════ SUCCESS TOAST ════════ -->
+<div class="success-toast" id="success-toast">
+  ✅ Data berhasil tersimpan!
+</div>
+
+<!-- ════════ FOOTER ════════ -->
+<footer class="site-footer">
+  <strong>Manajemen Rekam Medis Hybrid</strong> — Praktikum 2: Auto-suggest ICD-10 (Fitur 10) &nbsp;|&nbsp;
+  D3 PMIK &nbsp;|&nbsp; Referensi: WHO ICD-10 &amp; Permenkes 24/2022
+</footer>
+
+<!-- ════════════════════════════════════════
+     JAVASCRIPT — SEMUA FITUR
+════════════════════════════════════════ -->
+<script>
+/* ──────────────────────────────────────────────────
+   DATABASE ICD-10 (sampel 38 kode untuk praktikum)
+   Sumber: WHO ICD-10 Version 2019
+   https://icd.who.int/browse10/2019/en
+────────────────────────────────────────────────── */
+const ICD10_DATABASE = [
+  // Penyakit Infeksi & Parasit (A00–B99)
+  { kode:"A00", nama:"Kolera",                                kat:"Penyakit Infeksi & Parasit" },
+  { kode:"A01", nama:"Demam Tifoid dan Paratifoid",           kat:"Penyakit Infeksi & Parasit" },
+  { kode:"A09", nama:"Diare dan Gastroenteritis Infeksi",     kat:"Penyakit Infeksi & Parasit" },
+  { kode:"A15", nama:"Tuberkulosis (TB) Paru Terkonfirmasi",  kat:"Penyakit Infeksi & Parasit" },
+  { kode:"A16", nama:"TB Paru Tanpa Konfirmasi Bakteriologi", kat:"Penyakit Infeksi & Parasit" },
+  { kode:"A37", nama:"Pertusis (Batuk Rejan)",                kat:"Penyakit Infeksi & Parasit" },
+  { kode:"A90", nama:"Demam Dengue",                          kat:"Penyakit Infeksi & Parasit" },
+  { kode:"A91", nama:"Demam Berdarah Dengue (DBD)",           kat:"Penyakit Infeksi & Parasit" },
+  { kode:"B20", nama:"Penyakit HIV/AIDS",                     kat:"Penyakit Infeksi & Parasit" },
+  { kode:"B50", nama:"Malaria Falciparum",                    kat:"Penyakit Infeksi & Parasit" },
+
+  // Neoplasma (C00–D49)
+  { kode:"C50", nama:"Kanker Payudara",                       kat:"Neoplasma" },
+  { kode:"C53", nama:"Kanker Serviks (Leher Rahim)",          kat:"Neoplasma" },
+  { kode:"C61", nama:"Kanker Prostat",                        kat:"Neoplasma" },
+  { kode:"C80", nama:"Kanker Tanpa Spesifikasi Lokasi",       kat:"Neoplasma" },
+
+  // Penyakit Endokrin, Nutrisi & Metabolik (E00–E89)
+  { kode:"E10", nama:"Diabetes Melitus Tipe 1",               kat:"Penyakit Endokrin & Metabolik" },
+  { kode:"E11", nama:"Diabetes Melitus Tipe 2",               kat:"Penyakit Endokrin & Metabolik" },
+  { kode:"E14", nama:"Diabetes Melitus, Tidak Spesifik",      kat:"Penyakit Endokrin & Metabolik" },
+  { kode:"E66", nama:"Obesitas",                              kat:"Penyakit Endokrin & Metabolik" },
+  { kode:"E46", nama:"Kurang Gizi (Malnutrisi)",              kat:"Penyakit Endokrin & Metabolik" },
+
+  // Penyakit Sistem Sirkulasi (I00–I99)
+  { kode:"I10", nama:"Hipertensi Esensial (Primer)",          kat:"Penyakit Sistem Sirkulasi" },
+  { kode:"I11", nama:"Penyakit Jantung Hipertensi",           kat:"Penyakit Sistem Sirkulasi" },
+  { kode:"I20", nama:"Angina Pektoris",                       kat:"Penyakit Sistem Sirkulasi" },
+  { kode:"I21", nama:"Infark Miokard Akut (Serangan Jantung)",kat:"Penyakit Sistem Sirkulasi" },
+  { kode:"I50", nama:"Gagal Jantung",                         kat:"Penyakit Sistem Sirkulasi" },
+  { kode:"I63", nama:"Infark Serebral (Stroke Iskemik)",      kat:"Penyakit Sistem Sirkulasi" },
+  { kode:"I64", nama:"Stroke, Tidak Spesifik",                kat:"Penyakit Sistem Sirkulasi" },
+
+  // Penyakit Sistem Pernapasan (J00–J99)
+  { kode:"J06", nama:"Infeksi Saluran Napas Atas Akut",       kat:"Penyakit Sistem Pernapasan" },
+  { kode:"J18", nama:"Pneumonia, Tidak Spesifik",             kat:"Penyakit Sistem Pernapasan" },
+  { kode:"J44", nama:"Penyakit Paru Obstruktif Kronik (PPOK)",kat:"Penyakit Sistem Pernapasan" },
+  { kode:"J45", nama:"Asma",                                  kat:"Penyakit Sistem Pernapasan" },
+
+  // Penyakit Sistem Pencernaan (K00–K93)
+  { kode:"K29", nama:"Gastritis dan Duodenitis",              kat:"Penyakit Sistem Pencernaan" },
+  { kode:"K35", nama:"Apendisitis Akut",                      kat:"Penyakit Sistem Pencernaan" },
+  { kode:"K70", nama:"Sirosis Hepatis Alkoholik",             kat:"Penyakit Sistem Pencernaan" },
+  { kode:"K74", nama:"Fibrosis dan Sirosis Hati",             kat:"Penyakit Sistem Pencernaan" },
+
+  // Penyakit Sistem Genitourinari (N00–N99)
+  { kode:"N18", nama:"Penyakit Ginjal Kronik (Gagal Ginjal)", kat:"Penyakit Genitourinari" },
+  { kode:"N39", nama:"Infeksi Saluran Kemih (ISK)",           kat:"Penyakit Genitourinari" },
+
+  // Kehamilan, Persalinan & Nifas (O00–O9A)
+  { kode:"O80", nama:"Persalinan Normal Spontan",             kat:"Kehamilan & Persalinan" },
+  { kode:"O82", nama:"Persalinan dengan Seksio Sesaria",      kat:"Kehamilan & Persalinan" },
+];
+
+document.getElementById('db-total').textContent = ICD10_DATABASE.length;
+
+
+/* ──────────────────────────────────────────────────
+   FITUR 8: AUTO-TIMESTAMP
+────────────────────────────────────────────────── */
+(function initTimestamp() {
+  const now = new Date();
+  document.getElementById('open-time-display').textContent = now.toLocaleString('id-ID', {
+    weekday:'long', day:'numeric', month:'long', year:'numeric',
+    hour:'2-digit', minute:'2-digit', second:'2-digit'
+  });
+  addLog(`Formulir dibuka: ${now.toLocaleTimeString('id-ID')}`, 'ts');
+})();
+
+
+/* ──────────────────────────────────────────────────
+   FITUR 7: AUTO-CALCULATE
+────────────────────────────────────────────────── */
+function hitungUsia() {
+  const tgl = document.getElementById('tgl-lahir').value;
+  if (!tgl) return;
+  const lahir = new Date(tgl), hari = new Date();
+  let usia = hari.getFullYear() - lahir.getFullYear();
+  const m = hari.getMonth() - lahir.getMonth();
+  if (m < 0 || (m === 0 && hari.getDate() < lahir.getDate())) usia--;
+  if (usia < 0 || usia > 150) {
+    document.getElementById('tgl-lahir').classList.add('is-invalid');
+    return;
+  }
+  document.getElementById('usia').value = usia + ' tahun';
+  document.getElementById('tgl-lahir').classList.remove('is-invalid');
+  document.getElementById('tgl-lahir').classList.add('is-valid');
+  addLog(`Auto-calculate: usia dihitung → ${usia} tahun`, 'ts');
+}
+
+function hitungBMI() {
+  const bb = parseFloat(document.getElementById('bb').value);
+  const tb = parseFloat(document.getElementById('tb').value);
+  if (!bb || !tb || bb <= 0 || tb <= 0) return;
+  const bmi = bb / Math.pow(tb / 100, 2);
+  document.getElementById('bmi').value = bmi.toFixed(2);
+  let kat = '';
+  if      (bmi < 17.0) kat = '🔴 Kurus Berat';
+  else if (bmi < 18.5) kat = '🟡 Kurus';
+  else if (bmi < 25.0) kat = '🟢 Normal';
+  else if (bmi < 27.0) kat = '🟡 Gemuk Ringan';
+  else if (bmi < 30.0) kat = '🟠 Gemuk Berat';
+  else                  kat = '🔴 Obesitas';
+  document.getElementById('bmi-kat').value = kat;
+  addLog(`Auto-calculate: BMI → ${bmi.toFixed(1)} (${kat.replace(/[🔴🟡🟢🟠]/g,'').trim()})`, 'ts');
+}
+
+function hitungLOS() {
+  const tgl = document.getElementById('tgl-masuk').value;
+  if (!tgl) return;
+  const masuk = new Date(tgl), hari = new Date();
+  const los = Math.floor((hari - masuk) / (1000 * 60 * 60 * 24));
+  document.getElementById('los').value = los >= 0 ? los + ' hari' : '—';
+}
+
+
+/* ──────────────────────────────────────────────────
+   FITUR 1, 2, 3: VALIDASI
+────────────────────────────────────────────────── */
+function validateNIK(el) {
+  const errEl = document.getElementById('nik-error');
+  const val = el.value.replace(/\D/g, '');
+  el.value = val;
+  if (val.length > 0 && val.length < 16) {
+    showErr('nik', `NIK harus 16 digit. Saat ini: ${val.length} digit.`);
+  } else if (val.length === 16) {
+    clearError('nik');
+    el.classList.add('is-valid');
+    addLog(`Validasi NIK: ${val.slice(0,6)}***** — VALID`, 'ts');
+  } else {
+    el.classList.remove('is-valid', 'is-invalid');
+  }
+}
+
+function validateRange(el, min, max, label) {
+  const val = parseFloat(el.value);
+  if (el.value === '') { el.classList.remove('is-valid','is-invalid'); return; }
+  if (val < min || val > max) {
+    showErr(el.id, `${label} di luar rentang klinis (${min} – ${max}).`);
+  } else {
+    clearError(el.id);
+    el.classList.add('is-valid');
+  }
+}
+
+function validateTD(el) {
+  const pattern = /^\d{2,3}\/\d{2,3}(\s?mmHg)?$/;
+  const val = el.value.trim();
+  if (val && !pattern.test(val)) {
+    showErr('td', 'Format tekanan darah: sistolik/diastolik (mis. 120/80)');
+  } else if (val) {
+    clearError('td');
+    el.classList.add('is-valid');
+  }
+}
+
+function showErr(id, msg) {
+  const el  = document.getElementById(id);
+  const err = document.getElementById(id + '-error');
+  if (el)  el.classList.add('is-invalid');
+  if (err) { err.textContent = msg; err.style.display = 'block'; }
+}
+
+function clearError(id) {
+  const el  = document.getElementById(id);
+  const err = document.getElementById(id + '-error');
+  if (el)  el.classList.remove('is-invalid');
+  if (err) err.style.display = 'none';
+}
+
+
+/* ──────────────────────────────────────────────────
+   FITUR 5: CONDITIONAL LOGIC
+────────────────────────────────────────────────── */
+function toggleBPJS() {
+  const jp    = document.getElementById('jenis-pasien').value;
+  const group = document.getElementById('bpjs-group');
+  const show  = jp === 'bpjs';
+  group.style.display = show ? 'block' : 'none';
+  addLog(`Conditional Logic: jenis="${jp}" → BPJS field ${show?'tampil':'disembunyikan'}`, 'ts');
+}
+
+
+/* ──────────────────────────────────────────────────
+   FITUR 10: AUTO-SUGGEST / TYPEAHEAD ICD-10
+   ─────────────────────────────────────────────────
+   Fungsi utama:
+   - autoSuggest()     : filter & render daftar saran
+   - highlight()       : highlight teks yang cocok
+   - pilihDiagnosis()  : proses saat item diklik
+   - handleKeyNav()    : navigasi keyboard (↑↓ Enter Esc)
+   - clearDiag()       : reset pilihan
+────────────────────────────────────────────────── */
+
+let currentHighlight = {}; // menyimpan index highlight per field
+
+/**
+ * Fungsi utama Auto-suggest
+ * @param {string} inputId   - id elemen input teks
+ * @param {string} dropId    - id elemen dropdown
+ * @param {string} hiddenId  - id hidden input (menyimpan kode ICD saja)
+ */
+function autoSuggest(inputId, dropId, hiddenId) {
+  const inputEl = document.getElementById(inputId);
+  const dropEl  = document.getElementById(dropId);
+  const query   = inputEl.value.trim().toLowerCase();
+
+  currentHighlight[dropId] = -1;
+
+  // Sembunyikan jika kurang dari 2 karakter
+  if (query.length < 2) {
+    dropEl.style.display = 'none';
+    document.getElementById('db-hasil').textContent = '—';
+    return;
+  }
+
+  // Filter database: cocokkan di kode ATAU nama penyakit
+  const hasil = ICD10_DATABASE.filter(item =>
+    item.kode.toLowerCase().includes(query) ||
+    item.nama.toLowerCase().includes(query)
+  ).slice(0, 8); // maksimal 8 saran ditampilkan
+
+  document.getElementById('db-hasil').textContent = hasil.length;
+  addLog(`Auto-suggest: query="${query}" → ${hasil.length} hasil`, 'ts');
+
+  // Tidak ada hasil
+  if (hasil.length === 0) {
+    dropEl.innerHTML = `
+      <div class="suggest-header">Hasil Pencarian (0 ditemukan)</div>
+      <div class="suggest-empty">
+        ❌ Diagnosis tidak ditemukan.<br>
+        Coba kata kunci lain atau gunakan kode ICD-10 yang tepat.
+      </div>`;
+    dropEl.style.display = 'block';
+    return;
+  }
+
+  // Grup berdasarkan kategori untuk tampilan yang lebih terstruktur
+  const grouped = {};
+  hasil.forEach(item => {
+    if (!grouped[item.kat]) grouped[item.kat] = [];
+    grouped[item.kat].push(item);
+  });
+
+  // Render daftar saran dengan highlight
+  let html = `<div class="suggest-header">Ditemukan ${hasil.length} diagnosis</div>`;
+  let globalIdx = 0;
+
+  for (const [kat, items] of Object.entries(grouped)) {
+    items.forEach(item => {
+      const escapedNama = item.nama.replace(/'/g, "\\'");
+      html += `
+        <div class="suggest-item" data-global="${globalIdx}"
+          onclick="pilihDiagnosis('${inputId}','${dropId}','${hiddenId}','${item.kode}','${escapedNama}')">
+          <span class="icd-code">${highlight(item.kode, query)}</span>
+          <div class="icd-info">
+            <div class="icd-name">${highlight(item.nama, query)}</div>
+            <div class="icd-cat">${item.kat}</div>
+          </div>
+        </div>`;
+      globalIdx++;
+    });
+  }
+
+  html += `
+    <div class="suggest-footer">
+      <span><span class="kbd">↑</span><span class="kbd">↓</span> navigasi</span>
+      <span><span class="kbd">Enter</span> pilih</span>
+      <span><span class="kbd">Esc</span> tutup</span>
+    </div>`;
+
+  dropEl.innerHTML = html;
+  dropEl.style.display = 'block';
+}
+
+/**
+ * Highlight bagian teks yang cocok dengan query
+ * @param {string} text  - teks asli
+ * @param {string} query - kata kunci pencarian
+ * @returns {string}     - teks dengan <mark class="hl"> di bagian yang cocok
+ */
+function highlight(text, query) {
+  // Escape karakter regex khusus dalam query
+  const escaped = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const regex   = new RegExp(`(${escaped})`, 'gi');
+  return text.replace(regex, '<mark class="hl">$1</mark>');
+}
+
+/**
+ * Proses saat pengguna memilih diagnosis dari daftar saran
+ */
+function pilihDiagnosis(inputId, dropId, hiddenId, kode, nama) {
+  // Isi input dengan format "KODE - Nama Penyakit"
+  const inputEl = document.getElementById(inputId);
+  inputEl.value = kode + ' — ' + nama;
+  inputEl.classList.add('is-valid');
+  inputEl.classList.remove('is-invalid');
+
+  // Simpan kode ICD saja di hidden field (untuk database & recap)
+  document.getElementById(hiddenId).value = kode;
+
+  // Sembunyikan dropdown
+  document.getElementById(dropId).style.display = 'none';
+
+  // Tampilkan pill konfirmasi di bawah input
+  const pillId   = inputId === 'diag-utama' ? 'pill-utama' : 'pill-sek';
+  const pillText = inputId === 'diag-utama' ? 'pill-utama-text' : 'pill-sek-text';
+  const pill     = document.getElementById(pillId);
+  document.getElementById(pillText).textContent = `${kode} — ${nama}`;
+  pill.style.display = 'flex';
+
+  clearError(inputId);
+  addLog(`Dipilih: [${kode}] ${nama}`, 'ts');
+  document.getElementById('db-hasil').textContent = '—';
+}
+
+/**
+ * Navigasi keyboard dalam dropdown auto-suggest
+ * Panah bawah/atas → pindah highlight
+ * Enter            → pilih item yang ter-highlight
+ * Escape           → tutup dropdown
+ */
+function handleKeyNav(event, inputId, dropId, hiddenId) {
+  const dropEl = document.getElementById(dropId);
+  if (dropEl.style.display === 'none') return;
+
+  const items = dropEl.querySelectorAll('.suggest-item');
+  if (!items.length) return;
+
+  if (!currentHighlight[dropId]) currentHighlight[dropId] = -1;
+
+  if (event.key === 'ArrowDown') {
+    event.preventDefault();
+    currentHighlight[dropId] = Math.min(currentHighlight[dropId] + 1, items.length - 1);
+
+  } else if (event.key === 'ArrowUp') {
+    event.preventDefault();
+    currentHighlight[dropId] = Math.max(currentHighlight[dropId] - 1, 0);
+
+  } else if (event.key === 'Enter' && currentHighlight[dropId] >= 0) {
+    event.preventDefault();
+    items[currentHighlight[dropId]].click();
+    return;
+
+  } else if (event.key === 'Escape') {
+    dropEl.style.display = 'none';
+    currentHighlight[dropId] = -1;
+    return;
+
+  } else {
+    return;
+  }
+
+  // Update highlight visual
+  items.forEach((el, i) =>
+    el.classList.toggle('is-highlighted', i === currentHighlight[dropId])
+  );
+
+  // Auto-scroll agar item highlight terlihat
+  const highlighted = items[currentHighlight[dropId]];
+  if (highlighted) highlighted.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+}
+
+/**
+ * Reset / hapus pilihan diagnosis
+ */
+function clearDiag(inputId, dropId, hiddenId, pillId) {
+  document.getElementById(inputId).value = '';
+  document.getElementById(inputId).classList.remove('is-valid', 'is-invalid');
+  document.getElementById(hiddenId).value = '';
+  document.getElementById(dropId).style.display = 'none';
+  document.getElementById(pillId).style.display = 'none';
+  document.getElementById('db-hasil').textContent = '—';
+  addLog(`Diagnosis di-reset`, 'warn');
+}
+
+// Tutup dropdown saat klik di luar
+document.addEventListener('click', e => {
+  if (!e.target.closest('.suggest-wrap')) {
+    document.querySelectorAll('.suggest-dropdown').forEach(d => d.style.display = 'none');
+  }
+});
+
+
+/* ──────────────────────────────────────────────────
+   FITUR 1: VALIDASI MANDATORY FIELD
+────────────────────────────────────────────────── */
+function validateMandatory() {
+  const mandatories = [
+    { id: 'nik',        label: 'NIK Pasien' },
+    { id: 'nama',       label: 'Nama Lengkap' },
+    { id: 'tgl-lahir',  label: 'Tanggal Lahir' },
+    { id: 'jk',         label: 'Jenis Kelamin' },
+    { id: 'jenis-pasien',label:'Jenis Pasien' },
+    { id: 'bb',         label: 'Berat Badan' },
+    { id: 'tb',         label: 'Tinggi Badan' },
+    { id: 'td',         label: 'Tekanan Darah' },
+    { id: 'dpjp',       label: 'DPJP' },
+  ];
+
+  let valid = true;
+
+  mandatories.forEach(f => {
+    const el = document.getElementById(f.id);
+    if (!el.value.trim()) {
+      showErr(f.id, `${f.label} wajib diisi.`);
+      valid = false;
+    } else {
+      clearError(f.id);
+    }
+  });
+
+  // Cek diagnosis utama (hidden field = kode ICD terpilih)
+  if (!document.getElementById('hidden-utama').value) {
+    showErr('diag-utama', 'Pilih Diagnosis Utama dari daftar ICD-10.');
+    document.getElementById('diag-utama').classList.add('is-invalid');
+    valid = false;
+  }
+
+  // Cek BPJS jika jenis BPJS
+  if (document.getElementById('jenis-pasien').value === 'bpjs' &&
+      !document.getElementById('no-bpjs').value) {
+    showErr('no-bpjs', 'Nomor BPJS wajib diisi.');
+    valid = false;
+  }
+
+  return valid;
+}
+
+
+/* ──────────────────────────────────────────────────
+   FITUR 9: AUTO RECAP + FITUR 8: AUTO-TIMESTAMP SIMPAN
+────────────────────────────────────────────────── */
+function prosesFormulir() {
+  if (!validateMandatory()) {
+    addLog('Validasi GAGAL — ada field wajib yang kosong', 'err');
+    alert('⚠ Lengkapi semua field wajib (*) terlebih dahulu!');
+    // Scroll ke error pertama
+    const firstErr = document.querySelector('.is-invalid');
+    if (firstErr) firstErr.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    return;
+  }
+
+  const jp      = document.getElementById('jenis-pasien').value;
+  const diagUt  = document.getElementById('diag-utama').value;
+  const diagSek = document.getElementById('diag-sek').value;
+
+  const rows = [
+    { label: 'NIK Pasien',     value: document.getElementById('nik').value },
+    { label: 'Nama Lengkap',   value: document.getElementById('nama').value },
+    { label: 'Tanggal Lahir',  value: document.getElementById('tgl-lahir').value },
+    { label: 'Usia',           value: document.getElementById('usia').value },
+    { label: 'Jenis Kelamin',  value: document.getElementById('jk').value === 'L' ? 'Laki-laki' : 'Perempuan' },
+    { label: 'Jenis Pasien',   value: jp.charAt(0).toUpperCase() + jp.slice(1) },
+    { label: 'BB / TB',        value: `${document.getElementById('bb').value} kg / ${document.getElementById('tb').value} cm` },
+    { label: 'BMI',            value: `${document.getElementById('bmi').value} — ${document.getElementById('bmi-kat').value}` },
+    { label: 'Tekanan Darah',  value: document.getElementById('td').value },
+    { label: 'DPJP',           value: document.getElementById('dpjp').value },
+    { label: 'Diagnosis Utama', value: diagUt, icd: document.getElementById('hidden-utama').value },
+    { label: 'Diag. Sekunder', value: diagSek || '—', icd: document.getElementById('hidden-sek').value || '' },
+    { label: 'Catatan Klinis', value: document.getElementById('catatan').value || '—' },
+  ];
+
+  let html = '';
+  rows.forEach(r => {
+    let valHtml = r.value || '<em style="color:#aaa">—</em>';
+    if (r.icd) {
+      valHtml = `<span class="recap-icd-pill">${r.icd}</span> ${r.value.split('—')[1]||''}`;
+    }
+    html += `<tr><td>${r.label}</td><td>${valHtml}</td></tr>`;
+  });
+
+  document.getElementById('recap-table').innerHTML = html;
+  document.getElementById('modal-recap').classList.add('open');
+  addLog('Auto Recap ditampilkan — menunggu konfirmasi', 'warn');
+}
+
+function tutupRecap() {
+  document.getElementById('modal-recap').classList.remove('open');
+  addLog('Auto Recap ditutup — kembali ke formulir', 'ts');
+}
+
+function simpanData() {
+  tutupRecap();
+  const ts = new Date().toLocaleString('id-ID');
+  addLog(`DATA TERSIMPAN @ ${ts}`, 'ts');
+  addLog(`Audit: User[${getCookie('user')||'petugas-rmik'}] | IP[127.0.0.1]`, 'warn');
+  addLog(`Kode ICD: ${document.getElementById('hidden-utama').value}`, 'ts');
+
+  // Tampilkan toast
+  const toast = document.getElementById('success-toast');
+  toast.textContent = `✅ Data tersimpan! Timestamp: ${ts}`;
+  toast.style.display = 'flex';
+  setTimeout(() => toast.style.display = 'none', 4000);
+}
+
+function getCookie(name) {
+  return document.cookie.split(';').find(c => c.trim().startsWith(name+'='))?.split('=')[1] || null;
+}
+
+
+/* ──────────────────────────────────────────────────
+   FITUR 11: AUDIT LOG
+────────────────────────────────────────────────── */
+function addLog(msg, type = 'ts') {
+  const log = document.getElementById('audit-log');
+  const span = document.createElement('span');
+  span.className = `log-line ${type}`;
+  const prefix = type === 'err' ? '✗' : type === 'warn' ? '!' : '>';
+  span.textContent = `${prefix} [${new Date().toLocaleTimeString('id-ID')}] ${msg}`;
+  log.appendChild(span);
+  log.scrollTop = log.scrollHeight;
+}
+
+
+/* ──────────────────────────────────────────────────
+   PROGRESS STEPS (dekorasi)
+────────────────────────────────────────────────── */
+function jumpStep(n) {
+  const targets = { 1:'section-1', 2:'section-2', 3:'section-3' };
+  if (targets[n]) document.getElementById(targets[n]).scrollIntoView({ behavior:'smooth', block:'start' });
+}
+
+// Init tanggal masuk
+document.getElementById('tgl-masuk').value = new Date().toISOString().split('T')[0];
+hitungLOS();
+</script>
+
+</body>
+</html>
